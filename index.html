@@ -3,235 +3,599 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Start Onboarding</title>
+    <meta name="theme-color" content="#0A1F5C" />
+    <title>XL Smart · Identity Verification</title>
     <script src="https://hv-web-sdk-cdn.hyperverge.co/hyperverge-web-sdk@11.8.0/src/sdk.min.js"></script>
-    <!-- <meta 
-  http-equiv="Content-Security-Policy" 
-  content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:; connect-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; img-src * data: blob:;"
-> -->
     <style>
-      * {
-        box-sizing: border-box;
+      /* ---- Brand tokens: adjust here to match the client's palette ---- */
+      :root {
+        --brand: #0A1F5C;
+        --brand-2: #1D4ED8;
+        --accent: #E6007E;
+        --bg: #F3F5FA;
+        --card: #FFFFFF;
+        --text: #0F172A;
+        --muted: #64748B;
+        --border: #E2E8F0;
+        --success: #059669;
+        --success-bg: #ECFDF5;
+        --danger: #DC2626;
+        --danger-bg: #FEF2F2;
+        --warn: #B45309;
+        --warn-bg: #FFFBEB;
+        --radius: 16px;
+        --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       }
 
-      html,
-      body {
-        margin: 0;
-        min-height: 100%;
-      }
+      * { box-sizing: border-box; }
+
+      html, body { margin: 0; min-height: 100%; }
 
       body {
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        background: #f4f6f8;
-        color: #1a1a1a;
+        font-family: var(--font);
+        background:
+          radial-gradient(1200px 500px at 50% -200px, rgba(29, 78, 216, 0.12), transparent 70%),
+          var(--bg);
+        color: var(--text);
         -webkit-text-size-adjust: 100%;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
         padding:
-          max(20px, env(safe-area-inset-top))
+          max(16px, env(safe-area-inset-top))
           max(16px, env(safe-area-inset-right))
-          max(20px, env(safe-area-inset-bottom))
+          max(16px, env(safe-area-inset-bottom))
           max(16px, env(safe-area-inset-left));
       }
 
-      .app {
+      /* ---------- Header ---------- */
+      .topbar {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 0 0;
+      }
+
+      .logo { height: 36px; width: auto; display: block; }
+
+      .lang-toggle {
+        display: inline-flex;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 3px;
+      }
+
+      .lang-toggle button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: 600 13px/1 var(--font);
+        padding: 8px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+      }
+
+      .lang-toggle button[aria-pressed="true"] {
+        background: var(--brand);
+        color: #fff;
+      }
+
+      /* ---------- Main card ---------- */
+      main {
+        flex: 1;
         width: 100%;
         max-width: 480px;
         margin: 0 auto;
         display: flex;
         flex-direction: column;
+        justify-content: center;
         gap: 16px;
-        padding-top: 10vh;
+        padding: 32px 0;
       }
 
-      .actions {
-        display: flex;
-        flex-direction: column;
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -12px rgba(10, 31, 92, 0.18);
+        padding: 32px 24px 24px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--brand), var(--brand-2) 60%, var(--accent));
+      }
+
+      .hero-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        display: grid;
+        place-items: center;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 20px -8px rgba(29, 78, 216, 0.6);
+      }
+
+      .hero-icon svg { width: 28px; height: 28px; }
+
+      h1 {
+        font-size: 24px;
+        line-height: 1.25;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 8px;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.55;
+        margin: 0 0 24px;
+      }
+
+      .steps {
+        list-style: none;
+        margin: 0 0 28px;
+        padding: 0;
+        display: grid;
         gap: 12px;
       }
 
-      label {
-        display: block;
+      .steps li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
         font-size: 14px;
-        font-weight: 600;
+        line-height: 1.5;
       }
 
-      select {
-        width: 100%;
-        min-height: 48px;
-        padding: 12px 16px;
-        border: 1px solid #d0d5dd;
-        border-radius: 12px;
-        background: #fff;
-        color: #1a1a1a;
-        font: 16px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      .step-num {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #EEF2FF;
+        color: var(--brand-2);
+        font-weight: 700;
+        font-size: 12px;
+        display: grid;
+        place-items: center;
+        margin-top: 1px;
       }
 
-      button {
+      .primary-btn {
         appearance: none;
         width: 100%;
-        min-height: 48px;
+        min-height: 52px;
         padding: 14px 20px;
         border: 0;
         border-radius: 12px;
-        background: #0b5fff;
+        background: var(--brand);
         color: #fff;
-        font: 600 17px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font: 600 16px/1.2 var(--font);
         cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: background 0.15s, transform 0.05s, box-shadow 0.15s;
+        box-shadow: 0 6px 16px -6px rgba(10, 31, 92, 0.55);
       }
 
-      button:active {
-        transform: scale(0.98);
-      }
+      .primary-btn:hover { background: #0D2A7A; }
+      .primary-btn:active { transform: scale(0.985); }
+      .primary-btn:focus-visible { outline: 3px solid rgba(29, 78, 216, 0.35); outline-offset: 2px; }
+      .primary-btn[disabled] { opacity: 0.7; cursor: progress; }
 
-      #output,
-      #output2 {
-        margin: 0;
-        width: 100%;
-        max-width: 100%;
-        overflow-x: auto;
-        overflow-wrap: anywhere;
-        word-break: break-word;
-        white-space: pre-wrap;
-        font-size: 13px;
-        line-height: 1.45;
-        background: #fff;
-        border-radius: 12px;
-        padding: 12px;
-      }
-
-      #output:empty,
-      #output2:empty {
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
         display: none;
       }
 
-      @media (min-width: 768px) {
-        .app {
-          padding-top: 14vh;
-        }
+      .primary-btn.loading .spinner { display: inline-block; }
 
-        button {
-          width: auto;
-          min-width: 240px;
-          align-self: center;
-        }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      .trust {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+
+      .trust svg { width: 14px; height: 14px; }
+
+      /* ---------- Notices & results ---------- */
+      .notice {
+        display: none;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 13.5px;
+        line-height: 1.5;
+        background: var(--warn-bg);
+        color: var(--warn);
+        border: 1px solid #FDE68A;
+      }
+
+      .notice.show { display: block; }
+
+      .result {
+        display: none;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .result.show { display: block; animation: rise 0.25s ease-out; }
+
+      @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+      .result-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 18px;
+      }
+
+      .status-dot {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+      }
+
+      .status-dot svg { width: 18px; height: 18px; }
+
+      .result[data-status="success"] .status-dot { background: var(--success-bg); color: var(--success); }
+      .result[data-status="failure"] .status-dot { background: var(--danger-bg); color: var(--danger); }
+      .result[data-status="cancelled"] .status-dot,
+      .result[data-status="unknown"] .status-dot { background: #F1F5F9; color: var(--muted); }
+
+      .result-title { font-weight: 700; font-size: 15px; margin: 0 0 2px; }
+      .result-meta { color: var(--muted); font-size: 12.5px; margin: 0; word-break: break-all; }
+
+      details { border-top: 1px solid var(--border); }
+
+      summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 12px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--brand-2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "▾"; transition: transform 0.15s; }
+      details[open] summary::after { transform: rotate(180deg); }
+
+      #output {
+        margin: 0;
+        max-height: 360px;
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: #0F172A;
+        color: #E2E8F0;
+        padding: 14px 18px;
+      }
+
+      .result-actions {
+        display: flex;
+        gap: 8px;
+        padding: 12px 18px 16px;
+        border-top: 1px solid var(--border);
+      }
+
+      .ghost-btn {
+        appearance: none;
+        flex: 1;
+        min-height: 40px;
+        border: 1px solid var(--border);
+        background: #fff;
+        border-radius: 10px;
+        font: 600 13.5px/1 var(--font);
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .ghost-btn:hover { background: #F8FAFC; }
+
+      footer {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        padding: 8px 0 4px;
+      }
+
+      @media (min-width: 768px) {
+        main { padding: 48px 0; }
+        .card { padding: 40px 36px 28px; }
+        h1 { font-size: 26px; }
       }
     </style>
   </head>
 
-
   <body>
-    <div class="app">
-    <div class="actions">
-       <!-- <label htmlFor="token">Access Token</label> 
-       <input id="token" type="text" hint="Access Token"></input> 
-       <br/>
-       <label htmlFor="wid">Enter Workflow ID</label> 
-       <input id="wid" type="text" hint="Workflow ID"></input> 
-       <br/>
-       <label htmlFor="txid">Enter Transaction ID</label> 
-       <input id="txid" type="text" hint="Transaction ID"></input> 
-       <br/> -->
-       <!-- <label htmlFor="uid">Enter Unique ID</label> 
-       <input id="uid" type="text" hint="Unique ID"></input>  -->
-       <!-- <label htmlFor="ip">Enter Inputs</label> 
-       <input id="ip" type="text" hint="Inputs"></input>  -->
-      <label for="language">Language</label>
-      <select id="language">
-        <option value="en" selected>English</option>
-        <option value="id">Indonesian</option>
-      </select>
-      <button type="button" onclick="starOnboarding()">Start Onboarding</button>
-      <!-- <button type="button" onclick="prefetch()">Prefetch</button>
-      <button type="button" onclick="window.location.href='dummy.html'">Redirect</button> -->
-    </div>
-    <pre id="output"></pre>
-    <div id="output2"></div>
-    </div>
-  </body>
-  <script>
-    function prefetch() {
-      HyperKYCModule.prefetch("{appId}","{workflowId}");
-    }
-    function starOnboarding() {
-      
-      const accessToken = "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjVsZWZhZiIsImhhc2giOiJjNjAzNGNkNzY3NWI2NGJmNGY4MTA3NmNhMmY0NDcyYTg3Y2IwZGI0MThhODE2MWFjYzlkYWM4MWY2MDgxODczIiwia2V5SWQiOiJ0VThFeGxrUzFmUWwiLCJpYXQiOjE3OTY5MzA4MTEsImV4cCI6MTc5NzAxNzIxMSwianRpIjoiMGIyY2MzZWItYWM1Mi00MDg2LWE2YWEtMDZjNTk4NGExNjgwIn0.gxcInxPs3TXwUO9fnTXmLrBks96gtftilYYleK9a1hW8eOuxOOC8zIQZ2uPiULtvksKS89lixn67u-h4JQXEH3YX3oglDNNigb_VEEVFk3VBziZUzB2dWxUwkMTtwnb_nD4a4yhJOeu0U_XA74aoO3lQI7m4IlFV3VO98nVM_DY" //document.getElementById("token").value
-      const wid = "selfie_liveness_flow" //document.getElementById("wid").value
-      const txid = crypto.randomUUID()   //document.getElementById("txid").value
-      //const uid = document.getElementById("uid").value
-      //const ip = document.getElementById("ip").value
+    <header class="topbar">
+      <img
+        class="logo"
+        src="https://hv-central-config.s3.ap-south-1.amazonaws.com/audit-portal/prod/workflow-builder/logos/clientIds/HV/zgYNsf_20_08_26_19_40_29/logo_c9c2fdd2-5f59-435c-bc01-b6634101f78f.png"
+        alt="XL Smart"
+      />
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+    </header>
 
-      
-      const hyperKycConfig = new window.HyperKycConfig(
-        accessToken,
-        wid,
-        txid,
-        false
-      );
+    <main>
+      <div id="tokenNotice" class="notice" role="alert"></div>
 
-      const languageToBeUsed = document.getElementById("language").value;
-      //hyperKycConfig.supportDarkMode(true);
-      hyperKycConfig.setLanguageUsed(languageToBeUsed);
+      <section class="card">
+        <div class="hero-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+            <circle cx="12" cy="10" r="3" />
+            <path d="M7 18c.8-2.3 2.7-3.5 5-3.5s4.2 1.2 5 3.5" />
+          </svg>
+        </div>
 
-      console.log(hyperKycConfig);
-      //const customInputs = JSON.parse(ip)
-      /* {
-    "leadId": "fl_web_form_test",
-    "mobileNumber": "8667683424",
-    "email": "ameenul.marsook@hyperverge.co",
-    "name": "AMEENUL MARSOOK RAFIQ ALI"
-}; */
-      
-      //hyperKycConfig.setInputs(customInputs);
-      //hyperKycConfig.setUniqueId(uid);
-      //hyperKycConfig.setInitialLoaderColor('#AFEE00')
-      //hyperKycConfig.setUseLocation(true);
-      //hyperKycConfig.supportDarkMode(true);
-      
-      HyperKYCModule.launch(hyperKycConfig, handler);
+        <h1 data-i18n="title">Verify your identity</h1>
+        <p class="subtitle" data-i18n="subtitle">
+          A quick selfie check to confirm it's really you. It takes less than a minute.
+        </p>
 
-      /* HyperSnapSDK.init(accessToken, HyperSnapParams.Region.India);
-      HyperSnapSDK.startUserSession("NRI-test-4");
+        <ul class="steps">
+          <li><span class="step-num">1</span><span data-i18n="step1">Find a well-lit spot and remove glasses, hats or masks.</span></li>
+          <li><span class="step-num">2</span><span data-i18n="step2">Allow camera access when your browser asks.</span></li>
+          <li><span class="step-num">3</span><span data-i18n="step3">Keep your face inside the frame and follow the on-screen prompts.</span></li>
+        </ul>
 
-      var hvFaceConfig = new HVFaceConfig();
-      hvFaceConfig.setShouldShowInstructionPage(true);
-      hvFaceConfig.params = {
-        ...hvFaceConfig.params,
-        outputCroppedImageURL: "yes",
-        outputCroppedImageBase64: "yes"
-      }
-      
-      
-      console.log(hvFaceConfig)
-      callback = (HVError, HVResponse) => {
-        if (HVError) {
-          var errorCode = HVError.getErrorCode();
-          var errorMessage = HVError.getErrorMessage();
-        }
-        if (HVResponse) {
-          var apiResults = HVResponse.getApiResult();
-          var apiHeaders = HVResponse.getApiHeaders();
-          var imageBase64 = HVResponse.getImageBase64();
-          var attemptsCount = HVResponse.getAttemptsCount();
-          console.log(HVResponse)
-        }
+        <button id="startBtn" type="button" class="primary-btn" onclick="startOnboarding()">
+          <span class="spinner" aria-hidden="true"></span>
+          <span data-i18n="cta">Start verification</span>
+        </button>
+
+        <div class="trust">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          <span data-i18n="trust">Your data is encrypted and processed securely.</span>
+        </div>
+      </section>
+
+      <section id="result" class="result" aria-live="polite">
+        <div class="result-head">
+          <div class="status-dot" id="statusIcon"></div>
+          <div>
+            <p class="result-title" id="resultTitle"></p>
+            <p class="result-meta" id="resultMeta"></p>
+          </div>
+        </div>
+        <details>
+          <summary data-i18n="rawResponse">View full response</summary>
+          <pre id="output"></pre>
+        </details>
+        <div class="result-actions">
+          <button type="button" class="ghost-btn" onclick="copyResult()" id="copyBtn" data-i18n="copy">Copy JSON</button>
+          <button type="button" class="ghost-btn" onclick="startOnboarding()" data-i18n="retry">Run again</button>
+        </div>
+      </section>
+    </main>
+
+    <footer data-i18n="footer">Secure identity verification for XL Smart</footer>
+
+    <script>
+      /* ---------------- Configuration ---------------- */
+      const CONFIG = {
+        accessToken:
+          "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjVsZWZhZiIsImhhc2giOiJjNjAzNGNkNzY3NWI2NGJmNGY4MTA3NmNhMmY0NDcyYTg3Y2IwZGI0MThhODE2MWFjYzlkYWM4MWY2MDgxODczIiwia2V5SWQiOiJ0VThFeGxrUzFmUWwiLCJpYXQiOjE3OTY5MzA4MTEsImV4cCI6MTc5NzAxNzIxMSwianRpIjoiMGIyY2MzZWItYWM1Mi00MDg2LWE2YWEtMDZjNTk4NGExNjgwIn0.gxcInxPs3TXwUO9fnTXmLrBks96gtftilYYleK9a1hW8eOuxOOC8zIQZ2uPiULtvksKS89lixn67u-h4JQXEH3YX3oglDNNigb_VEEVFk3VBziZUzB2dWxUwkMTtwnb_nD4a4yhJOeu0U_XA74aoO3lQI7m4IlFV3VO98nVM_DY",
+        workflowId: "selfie_liveness_flow",
       };
 
-      HVFaceModule.start(hvFaceConfig, callback); */
-    }
-    const handler = (HyperKycResult) => {
-      console.log(HyperKycResult);
-      document.getElementById("output").textContent = JSON.stringify(HyperKycResult, null, 2);
-      //document.getElementById("output2").innerHTML = JSON.stringify(HyperKycResult, null, 2);
-      if (HyperKycResult.Cancelled) {
-        // user cancelled
-        console.log(HyperKycResult.Cancelled);
-      } else if (HyperKycResult.Failure) {
-        // failure
-        console.log(HyperKycResult.Failure);
-      } else if (HyperKycResult.Success) {
-        // success
-        // Call your function here ()
-        console.log(HyperKycResult.Success);
+      /* ---------------- Copy (EN / ID) ---------------- */
+      const STRINGS = {
+        en: {
+          title: "Verify your identity",
+          subtitle: "A quick selfie check to confirm it's really you. It takes less than a minute.",
+          step1: "Find a well-lit spot and remove glasses, hats or masks.",
+          step2: "Allow camera access when your browser asks.",
+          step3: "Keep your face inside the frame and follow the on-screen prompts.",
+          cta: "Start verification",
+          launching: "Launching…",
+          trust: "Your data is encrypted and processed securely.",
+          rawResponse: "View full response",
+          copy: "Copy JSON",
+          copied: "Copied ✓",
+          retry: "Run again",
+          footer: "Secure identity verification for XL Smart",
+          success: "Verification completed",
+          failure: "Verification failed",
+          cancelled: "Verification cancelled",
+          unknown: "Verification finished",
+          txn: "Transaction ID",
+          expired: "The access token has expired. Generate a new token before running the flow.",
+          sdkMissing: "The verification SDK could not be loaded. Check your internet connection and try again.",
+        },
+        id: {
+          title: "Verifikasi identitas Anda",
+          subtitle: "Pemeriksaan swafoto singkat untuk memastikan ini benar-benar Anda. Hanya butuh kurang dari satu menit.",
+          step1: "Cari tempat yang terang dan lepaskan kacamata, topi, atau masker.",
+          step2: "Izinkan akses kamera saat browser meminta.",
+          step3: "Posisikan wajah di dalam bingkai dan ikuti petunjuk di layar.",
+          cta: "Mulai verifikasi",
+          launching: "Memuat…",
+          trust: "Data Anda dienkripsi dan diproses dengan aman.",
+          rawResponse: "Lihat respons lengkap",
+          copy: "Salin JSON",
+          copied: "Tersalin ✓",
+          retry: "Ulangi",
+          footer: "Verifikasi identitas aman untuk XL Smart",
+          success: "Verifikasi berhasil",
+          failure: "Verifikasi gagal",
+          cancelled: "Verifikasi dibatalkan",
+          unknown: "Verifikasi selesai",
+          txn: "ID Transaksi",
+          expired: "Token akses telah kedaluwarsa. Buat token baru sebelum menjalankan alur.",
+          sdkMissing: "SDK verifikasi gagal dimuat. Periksa koneksi internet Anda dan coba lagi.",
+        },
+      };
+
+      const ICONS = {
+        success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+        failure: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+        cancelled: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+        unknown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="1"/></svg>',
+      };
+
+      let currentLang = "en";
+      let lastTxid = null;
+      let lastStatus = null;
+
+      const t = (key) => STRINGS[currentLang][key] || STRINGS.en[key] || key;
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          el.textContent = t(el.dataset.i18n);
+        });
+        document.querySelectorAll(".lang-toggle button").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+        });
+        if (lastStatus) renderResultHeader(lastStatus);
+        checkToken();
       }
-    };
-  </script>
+
+      document.querySelectorAll(".lang-toggle button").forEach((b) =>
+        b.addEventListener("click", () => applyLanguage(b.dataset.lang))
+      );
+
+      /* ---------------- Token expiry check (POC helper) ---------------- */
+      function checkToken() {
+        const notice = document.getElementById("tokenNotice");
+        try {
+          const payload = JSON.parse(atob(CONFIG.accessToken.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+          if (payload.exp && payload.exp * 1000 < Date.now()) {
+            notice.textContent = t("expired");
+            notice.classList.add("show");
+            return;
+          }
+        } catch (e) { /* ignore malformed token */ }
+        notice.classList.remove("show");
+      }
+
+      /* ---------------- SDK launch ---------------- */
+      function setLoading(on) {
+        const btn = document.getElementById("startBtn");
+        btn.disabled = on;
+        btn.classList.toggle("loading", on);
+        btn.querySelector("[data-i18n]").textContent = on ? t("launching") : t("cta");
+      }
+
+      function startOnboarding() {
+        if (!window.HyperKycConfig || !window.HyperKYCModule) {
+          const notice = document.getElementById("tokenNotice");
+          notice.textContent = t("sdkMissing");
+          notice.classList.add("show");
+          return;
+        }
+
+        setLoading(true);
+        lastTxid = crypto.randomUUID();
+
+        const hyperKycConfig = new window.HyperKycConfig(
+          CONFIG.accessToken,
+          CONFIG.workflowId,
+          lastTxid,
+          false
+        );
+        hyperKycConfig.setLanguageUsed(currentLang);
+
+        HyperKYCModule.launch(hyperKycConfig, handler);
+
+        // The SDK takes over the screen; release the button shortly after launch.
+        setTimeout(() => setLoading(false), 1500);
+      }
+
+      const handler = (HyperKycResult) => {
+        console.log(HyperKycResult);
+        setLoading(false);
+
+        const status = (HyperKycResult && HyperKycResult.status ? String(HyperKycResult.status) : "")
+          .toLowerCase()
+          .replace(/^user_/, "");
+        lastStatus = ["success", "failure", "cancelled"].includes(status)
+          ? status
+          : HyperKycResult.Success ? "success"
+          : HyperKycResult.Failure ? "failure"
+          : HyperKycResult.Cancelled ? "cancelled"
+          : "unknown";
+
+        document.getElementById("output").textContent = JSON.stringify(HyperKycResult, null, 2);
+        renderResultHeader(lastStatus);
+
+        const result = document.getElementById("result");
+        result.classList.remove("show");
+        void result.offsetWidth; // restart animation
+        result.classList.add("show");
+        result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+
+      function renderResultHeader(status) {
+        const result = document.getElementById("result");
+        result.dataset.status = status;
+        document.getElementById("statusIcon").innerHTML = ICONS[status];
+        document.getElementById("resultTitle").textContent = t(status);
+        document.getElementById("resultMeta").textContent = lastTxid ? `${t("txn")}: ${lastTxid}` : "";
+      }
+
+      function copyResult() {
+        const text = document.getElementById("output").textContent;
+        const btn = document.getElementById("copyBtn");
+        navigator.clipboard?.writeText(text).then(() => {
+          btn.textContent = t("copied");
+          setTimeout(() => (btn.textContent = t("copy")), 1500);
+        });
+      }
+
+      function prefetch() {
+        HyperKYCModule.prefetch("{appId}", "{workflowId}");
+      }
+
+      applyLanguage("en");
+    </script>
+  </body>
 </html>
