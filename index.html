@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Start Onboarding</title>
+    <script src="https://hv-web-sdk-cdn.hyperverge.co/hyperverge-web-sdk@11.8.0/src/sdk.min.js"></script>
+    <!-- <meta 
+  http-equiv="Content-Security-Policy" 
+  content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:; connect-src * 'unsafe-inline'; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; img-src * data: blob:;"
+> -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: #f4f6f8;
+        color: #1a1a1a;
+        -webkit-text-size-adjust: 100%;
+        padding:
+          max(20px, env(safe-area-inset-top))
+          max(16px, env(safe-area-inset-right))
+          max(20px, env(safe-area-inset-bottom))
+          max(16px, env(safe-area-inset-left));
+      }
+
+      .app {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding-top: 10vh;
+      }
+
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      select {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 16px;
+        border: 1px solid #d0d5dd;
+        border-radius: 12px;
+        background: #fff;
+        color: #1a1a1a;
+        font: 16px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+
+      button {
+        appearance: none;
+        width: 100%;
+        min-height: 48px;
+        padding: 14px 20px;
+        border: 0;
+        border-radius: 12px;
+        background: #0b5fff;
+        color: #fff;
+        font: 600 17px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        cursor: pointer;
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      #output,
+      #output2 {
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        white-space: pre-wrap;
+        font-size: 13px;
+        line-height: 1.45;
+        background: #fff;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      #output:empty,
+      #output2:empty {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .app {
+          padding-top: 14vh;
+        }
+
+        button {
+          width: auto;
+          min-width: 240px;
+          align-self: center;
+        }
+      }
+    </style>
+  </head>
+
+
+  <body>
+    <div class="app">
+    <div class="actions">
+       <!-- <label htmlFor="token">Access Token</label> 
+       <input id="token" type="text" hint="Access Token"></input> 
+       <br/>
+       <label htmlFor="wid">Enter Workflow ID</label> 
+       <input id="wid" type="text" hint="Workflow ID"></input> 
+       <br/>
+       <label htmlFor="txid">Enter Transaction ID</label> 
+       <input id="txid" type="text" hint="Transaction ID"></input> 
+       <br/> -->
+       <!-- <label htmlFor="uid">Enter Unique ID</label> 
+       <input id="uid" type="text" hint="Unique ID"></input>  -->
+       <!-- <label htmlFor="ip">Enter Inputs</label> 
+       <input id="ip" type="text" hint="Inputs"></input>  -->
+      <label for="language">Language</label>
+      <select id="language">
+        <option value="en" selected>English</option>
+        <option value="id">Indonesian</option>
+      </select>
+      <button type="button" onclick="starOnboarding()">Start Onboarding</button>
+      <!-- <button type="button" onclick="prefetch()">Prefetch</button>
+      <button type="button" onclick="window.location.href='dummy.html'">Redirect</button> -->
+    </div>
+    <pre id="output"></pre>
+    <div id="output2"></div>
+    </div>
+  </body>
+  <script>
+    function prefetch() {
+      HyperKYCModule.prefetch("{appId}","{workflowId}");
+    }
+    function starOnboarding() {
+      
+      const accessToken = "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjVsZWZhZiIsImhhc2giOiJjNjAzNGNkNzY3NWI2NGJmNGY4MTA3NmNhMmY0NDcyYTg3Y2IwZGI0MThhODE2MWFjYzlkYWM4MWY2MDgxODczIiwia2V5SWQiOiJ0VThFeGxrUzFmUWwiLCJpYXQiOjE3OTY5MzA4MTEsImV4cCI6MTc5NzAxNzIxMSwianRpIjoiMGIyY2MzZWItYWM1Mi00MDg2LWE2YWEtMDZjNTk4NGExNjgwIn0.gxcInxPs3TXwUO9fnTXmLrBks96gtftilYYleK9a1hW8eOuxOOC8zIQZ2uPiULtvksKS89lixn67u-h4JQXEH3YX3oglDNNigb_VEEVFk3VBziZUzB2dWxUwkMTtwnb_nD4a4yhJOeu0U_XA74aoO3lQI7m4IlFV3VO98nVM_DY" //document.getElementById("token").value
+      const wid = "selfie_liveness_flow" //document.getElementById("wid").value
+      const txid = crypto.randomUUID()   //document.getElementById("txid").value
+      //const uid = document.getElementById("uid").value
+      //const ip = document.getElementById("ip").value
+
+      
+      const hyperKycConfig = new window.HyperKycConfig(
+        accessToken,
+        wid,
+        txid,
+        false
+      );
+
+      const languageToBeUsed = document.getElementById("language").value;
+      //hyperKycConfig.supportDarkMode(true);
+      hyperKycConfig.setLanguageUsed(languageToBeUsed);
+
+      console.log(hyperKycConfig);
+      //const customInputs = JSON.parse(ip)
+      /* {
+    "leadId": "fl_web_form_test",
+    "mobileNumber": "8667683424",
+    "email": "ameenul.marsook@hyperverge.co",
+    "name": "AMEENUL MARSOOK RAFIQ ALI"
+}; */
+      
+      //hyperKycConfig.setInputs(customInputs);
+      //hyperKycConfig.setUniqueId(uid);
+      //hyperKycConfig.setInitialLoaderColor('#AFEE00')
+      //hyperKycConfig.setUseLocation(true);
+      //hyperKycConfig.supportDarkMode(true);
+      
+      HyperKYCModule.launch(hyperKycConfig, handler);
+
+      /* HyperSnapSDK.init(accessToken, HyperSnapParams.Region.India);
+      HyperSnapSDK.startUserSession("NRI-test-4");
+
+      var hvFaceConfig = new HVFaceConfig();
+      hvFaceConfig.setShouldShowInstructionPage(true);
+      hvFaceConfig.params = {
+        ...hvFaceConfig.params,
+        outputCroppedImageURL: "yes",
+        outputCroppedImageBase64: "yes"
+      }
+      
+      
+      console.log(hvFaceConfig)
+      callback = (HVError, HVResponse) => {
+        if (HVError) {
+          var errorCode = HVError.getErrorCode();
+          var errorMessage = HVError.getErrorMessage();
+        }
+        if (HVResponse) {
+          var apiResults = HVResponse.getApiResult();
+          var apiHeaders = HVResponse.getApiHeaders();
+          var imageBase64 = HVResponse.getImageBase64();
+          var attemptsCount = HVResponse.getAttemptsCount();
+          console.log(HVResponse)
+        }
+      };
+
+      HVFaceModule.start(hvFaceConfig, callback); */
+    }
+    const handler = (HyperKycResult) => {
+      console.log(HyperKycResult);
+      document.getElementById("output").textContent = JSON.stringify(HyperKycResult, null, 2);
+      //document.getElementById("output2").innerHTML = JSON.stringify(HyperKycResult, null, 2);
+      if (HyperKycResult.Cancelled) {
+        // user cancelled
+        console.log(HyperKycResult.Cancelled);
+      } else if (HyperKycResult.Failure) {
+        // failure
+        console.log(HyperKycResult.Failure);
+      } else if (HyperKycResult.Success) {
+        // success
+        // Call your function here ()
+        console.log(HyperKycResult.Success);
+      }
+    };
+  </script>
+</html>
